@@ -4,173 +4,1120 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ส่งงานคลิปประจำสัปดาห์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f5f6fa; --card: #fff; --text: #1f2430; --muted: #6b7280; --line: #e5e7eb;
-    --brand: #4f46e5; --ok: #16a34a; --ok-bg: #dcfce7; --no: #dc2626; --no-bg: #fee2e2;
-    --tip: #d97706; --tip-bg: #fef3c7; --radius: 14px;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --surface: #f8fafc;
+    --text: #0f172a;
+    --sub: #475569;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+
+    --brand: #4f46e5;
+    --brand-dark: #4338ca;
+    --brand-soft: #eef2ff;
+
+    --line-app: #06c755;
+    --line-app-dark: #05b34c;
+
+    --ok: #15803d;
+    --ok-border: #22c55e;
+    --ok-bg: #dcfce7;
+    --ok-tint: #f0fdf4;
+
+    --tip: #b45309;
+    --tip-border: #f59e0b;
+    --tip-bg: #fef3c7;
+    --tip-tint: #fffbeb;
+
+    --no: #b91c1c;
+    --no-border: #ef4444;
+    --no-bg: #fee2e2;
+    --no-tint: #fef2f2;
+
+    --radius: 16px;
+    --radius-sm: 11px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, .06), 0 6px 18px rgba(15, 23, 42, .04);
   }
+
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Sarabun", "Noto Sans Thai", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-  header { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; padding: 28px 20px 60px; }
-  header h1 { margin: 0 0 4px; font-size: 1.6rem; }
-  header p { margin: 0; opacity: .9; }
-  main { max-width: 860px; margin: -40px auto 40px; padding: 0 16px; }
-  .card { background: var(--card); border-radius: var(--radius); box-shadow: 0 2px 10px rgba(0,0,0,.06); padding: 20px; margin-bottom: 16px; }
-  .card h2 { margin: 0 0 12px; font-size: 1.15rem; }
-  label { display: block; font-size: .9rem; color: var(--muted); margin: 10px 0 4px; }
-  input, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fff; }
-  textarea { min-height: 70px; resize: vertical; }
-  input:focus, textarea:focus { outline: 2px solid var(--brand); border-color: transparent; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0;
+    font-family: "IBM Plex Sans Thai", "Noto Sans Thai", "Sarabun", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Header ===== */
+  header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #4f46e5 100%);
+    color: #fff;
+    padding: 24px 16px 56px;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .mode-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .22);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    margin: 0 0 4px;
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  header p {
+    margin: 0;
+    font-size: .95rem;
+    color: rgba(255, 255, 255, .86);
+  }
+
+  /* ===== Layout ===== */
+  main {
+    max-width: 960px;
+    margin: -34px auto 48px;
+    padding: 0 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: .9rem;
+    flex-shrink: 0;
+  }
+  .step-head h2 {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+  }
+  .step-head .step-sub {
+    font-size: .85rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* ===== Form Controls ===== */
+  label {
+    display: block;
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--sub);
+    margin: 12px 0 5px;
+  }
+  .label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 12px 0 5px;
+  }
+  .label-row label { margin: 0; }
+  input, textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-size: .95rem;
+    background: #fff;
+    color: var(--text);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  textarea { min-height: 76px; resize: vertical; }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, .14);
+  }
+  input::placeholder, textarea::placeholder { color: #94a3b8; }
+
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
-  button { font: inherit; border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; }
-  .btn { background: var(--brand); color: #fff; font-weight: 600; }
-  .btn:hover { filter: brightness(1.08); }
-  .btn-ghost { background: #eef2ff; color: var(--brand); }
-  .btn-danger-ghost { background: transparent; color: var(--no); padding: 6px 10px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .clip-edit { border: 1px dashed var(--line); border-radius: 12px; padding: 12px; margin-bottom: 12px; position: relative; }
-  .clip-edit .num { font-weight: 700; color: var(--brand); }
-  .clip-edit .del { position: absolute; top: 8px; right: 8px; }
-  .clip { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 14px; transition: border-color .2s, background .2s; }
-  .clip.approved { border-color: var(--ok); background: #f6fef9; }
-  .clip.rejected { border-color: var(--no); background: #fff8f8; }
-  .clip.suggest  { border-color: var(--tip); background: #fffcf3; }
-  .clip-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-  .clip-title { font-weight: 700; font-size: 1.05rem; }
-  .clip-meta { color: var(--muted); font-size: .9rem; }
-  .badge { font-size: .8rem; padding: 3px 10px; border-radius: 999px; white-space: nowrap; background: #f3f4f6; color: var(--muted); }
-  .badge.approved { background: var(--ok-bg); color: var(--ok); }
-  .badge.rejected { background: var(--no-bg); color: var(--no); }
-  .badge.suggest  { background: var(--tip-bg); color: var(--tip); }
-  .embed { position: relative; width: 100%; aspect-ratio: 16/9; margin: 12px 0; border-radius: 10px; overflow: hidden; background: #000; }
-  .embed.vertical { aspect-ratio: 9/16; max-width: 340px; }
-  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .open-link { display: inline-block; margin: 10px 0; color: var(--brand); font-weight: 600; text-decoration: none; }
-  .decide { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-  .decide button { border: 2px solid var(--line); background: #fff; font-weight: 600; }
-  .decide .ok.active, .decide .ok:hover { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
-  .decide .no.active, .decide .no:hover { border-color: var(--no); background: var(--no-bg); color: var(--no); }
-  .decide .tip.active, .decide .tip:hover { border-color: var(--tip); background: var(--tip-bg); color: var(--tip); }
-  .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
-  .summary div { background: #f9fafb; border-radius: 10px; padding: 10px 4px; }
-  .summary b { display: block; font-size: 1.4rem; }
-  .hint { color: var(--muted); font-size: .88rem; }
-  .linkbox { word-break: break-all; background: #f9fafb; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: .85rem; margin-top: 10px; }
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 10px 18px; border-radius: 999px; opacity: 0; transition: opacity .2s; pointer-events: none; }
-  .toast.show { opacity: 1; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* ===== Buttons ===== */
+  button {
+    font: inherit;
+    border: 0;
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: .93rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: transform .08s, filter .15s, background .15s, border-color .15s;
+    min-height: 42px;
+  }
+  button:active { transform: scale(.98); }
+  .btn { background: var(--brand); color: #fff; }
+  .btn:hover { background: var(--brand-dark); }
+  .btn-line { background: var(--line-app); color: #fff; }
+  .btn-line:hover { background: var(--line-app-dark); }
+  .btn-ghost { background: var(--brand-soft); color: var(--brand); }
+  .btn-ghost:hover { filter: brightness(.96); }
+  .btn-outline { background: #fff; color: var(--sub); border: 1.5px solid var(--line-strong); }
+  .btn-outline:hover { background: var(--surface); border-color: #94a3b8; }
+  .btn-sm { padding: 6px 11px; font-size: .82rem; min-height: 32px; border-radius: 8px; }
+  .btn-danger-ghost { background: transparent; color: var(--no); padding: 6px 10px; min-height: 32px; font-size: .84rem; }
+  .btn-danger-ghost:hover { background: var(--no-tint); }
+  .btn-add-full {
+    width: 100%;
+    background: var(--surface);
+    color: var(--brand);
+    border: 2px dashed #c7d2fe;
+    padding: 12px;
+    margin-top: 4px;
+  }
+  .btn-add-full:hover { background: var(--brand-soft); border-color: var(--brand); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+  /* ===== Drive Guide Banner ===== */
+  .guide-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    font-size: .87rem;
+    color: #0c4a6e;
+  }
+  .guide-title {
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .guide-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .guide-steps li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .guide-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: #0284c7;
+    color: #fff;
+    font-size: .74rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ===== Editor Clip Cards ===== */
+  .clip-edit {
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 12px;
+  }
+  .clip-edit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .clip-edit-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .clip-num-pill {
+    background: var(--brand);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .url-status {
+    font-size: .78rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .url-status.ok { background: var(--ok-bg); color: var(--ok); }
+  .url-status.warn { background: var(--tip-bg); color: var(--tip); }
+  .url-status.err { background: var(--no-bg); color: var(--no); }
+  .clip-edit-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .editor-preview-wrap {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-strong);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ===== Share Success Card ===== */
+  .share-success {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--ok-tint);
+    border: 1.5px solid #86efac;
+  }
+  .share-success-head {
+    font-weight: 700;
+    color: var(--ok);
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+  .share-msg-preview {
+    background: #fff;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: .86rem;
+    color: var(--sub);
+    white-space: pre-wrap;
+    margin: 10px 0 12px;
+  }
+  details.raw-link {
+    margin-top: 10px;
+    font-size: .82rem;
+    color: var(--muted);
+  }
+  details.raw-link summary { cursor: pointer; font-weight: 600; }
+  .linkbox {
+    word-break: break-all;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: .78rem;
+    margin-top: 6px;
+    max-height: 84px;
+    overflow-y: auto;
+    color: var(--sub);
+  }
+
+  /* ===== Sticky Progress Bar (Reviewer) ===== */
+  .sticky-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 30;
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, .08);
+    padding: 9px 14px;
+    margin-bottom: 12px;
+  }
+  .sticky-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  @media (max-width: 560px) {
+    .sticky-bar { padding: 7px 11px; top: 4px; }
+    .sticky-top { margin-bottom: 5px; }
+    .progress-label { font-size: .84rem; }
+    .stat-pill { font-size: .72rem; padding: 1px 6px; }
+    #jumpToSend { padding: 3px 9px; font-size: .75rem; min-height: 26px; }
+  }
+  .progress-label {
+    font-weight: 700;
+    font-size: .9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .stat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .stat-pill {
+    font-size: .76rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--sub);
+    border: 1px solid var(--line);
+  }
+  .stat-pill.ok { background: var(--ok-bg); color: var(--ok); border-color: #bbf7d0; }
+  .stat-pill.tip { background: var(--tip-bg); color: var(--tip); border-color: #fde68a; }
+  .stat-pill.no { background: var(--no-bg); color: var(--no); border-color: #fecaca; }
+
+  .progress-track {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--brand), #22c55e);
+    border-radius: 999px;
+    transition: width .25s ease;
+  }
+
+  /* ===== Quick Clip Jump Strip ===== */
+  .jump-strip {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 2px 0 6px;
+    margin-bottom: 12px;
+    scrollbar-width: thin;
+  }
+  .jump-pill {
+    flex-shrink: 0;
+    padding: 5px 11px;
+    min-height: 30px;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--sub);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .jump-pill:hover { border-color: var(--brand); color: var(--brand); }
+  .jump-pill.approved { background: var(--ok-bg); border-color: #86efac; color: var(--ok); }
+  .jump-pill.suggest { background: var(--tip-bg); border-color: #fcd34d; color: var(--tip); }
+  .jump-pill.rejected { background: var(--no-bg); border-color: #fca5a5; color: var(--no); }
+
+  /* ===== Summary Grid (Result Mode) ===== */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 560px) { .summary-grid { grid-template-columns: repeat(2, 1fr); } }
+  .summary-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .summary-box b { display: block; font-size: 1.55rem; line-height: 1.2; }
+  .summary-box span { font-size: .82rem; font-weight: 600; }
+  .summary-box.ok { background: var(--ok-tint); border-color: #bbf7d0; color: var(--ok); }
+  .summary-box.tip { background: var(--tip-tint); border-color: #fde68a; color: var(--tip); }
+  .summary-box.no { background: var(--no-tint); border-color: #fecaca; color: var(--no); }
+
+  /* ===== Info Callouts ===== */
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: .9rem;
+    color: var(--sub);
+    margin-top: 4px;
+  }
+  .callout {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: .92rem;
+    white-space: pre-wrap;
+  }
+  .callout-sender {
+    background: var(--surface);
+    border-left: 4px solid var(--brand);
+    color: var(--text);
+  }
+  .callout-boss {
+    background: var(--tip-tint);
+    border: 1px solid #fde68a;
+    border-left: 4px solid var(--tip-border);
+    color: #78350f;
+  }
+  .callout-label {
+    display: block;
+    font-size: .78rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+    opacity: .85;
+  }
+
+  /* ===== Vertical Clip Review Card ===== */
+  .clip-card {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    margin-bottom: 18px;
+    scroll-margin-top: 118px;
+    transition: border-color .2s, background .2s;
+  }
+  .clip-card.approved { border-color: var(--ok-border); background: var(--ok-tint); }
+  .clip-card.suggest  { border-color: var(--tip-border); background: var(--tip-tint); }
+  .clip-card.rejected { border-color: var(--no-border); background: var(--no-tint); }
+
+  .review-grid {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .review-grid.is-landscape,
+  .review-grid.is-folder,
+  .review-grid.no-media {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 780px) {
+    .review-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+
+  /* ===== Video Frame (9:16 Vertical First!) ===== */
+  .media-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .phone-frame {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 9 / 16;
+    background: #0f172a;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, .18);
+    border: 3px solid #1e293b;
+  }
+  @media (max-width: 780px) {
+    .phone-frame {
+      max-width: 280px;
+      max-height: 68vh;
+      width: auto;
+      height: min(68vh, 498px);
+    }
+  }
+  .phone-frame.landscape {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+  }
+  .phone-frame.folder {
+    max-width: 100%;
+    width: 100%;
+    height: 360px;
+    max-height: none;
+    aspect-ratio: auto;
+    background: #fff;
+    border: 1.5px solid var(--line-strong);
+    box-shadow: none;
+    border-radius: 12px;
+  }
+  .phone-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .media-toolbar {
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .review-grid.is-landscape .media-toolbar,
+  .review-grid.is-folder .media-toolbar {
+    max-width: 100%;
+  }
+  .ratio-toggle {
+    display: inline-flex;
+    background: #e2e8f0;
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .ratio-toggle button {
+    min-height: 26px;
+    padding: 3px 9px;
+    font-size: .75rem;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sub);
+  }
+  .ratio-toggle button.active {
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .1);
+  }
+  .open-ext {
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--brand);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .open-ext:hover { background: var(--brand-soft); }
+  .media-placeholder {
+    width: 100%;
+    padding: 18px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1.5px dashed var(--line-strong);
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+  /* ===== Review Control Column ===== */
+  .ctrl-col { min-width: 0; }
+  .clip-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .clip-index-tag {
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--brand);
+    background: var(--brand-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .status-badge {
+    font-size: .84rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: var(--sub);
+  }
+  .status-badge.approved { background: var(--ok-bg); color: var(--ok); }
+  .status-badge.suggest  { background: var(--tip-bg); color: var(--tip); }
+  .status-badge.rejected { background: var(--no-bg); color: var(--no); }
+
+  .clip-title {
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .clip-desc-box {
+    background: rgba(255, 255, 255, .85);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: .88rem;
+    color: var(--sub);
+    white-space: pre-wrap;
+    margin-bottom: 14px;
+  }
+  .clip-desc-box strong {
+    display: block;
+    font-size: .78rem;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .decide-heading {
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--sub);
+    margin: 12px 0 8px;
+  }
+  .decide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 480px) {
+    .decide-grid { grid-template-columns: 1fr; }
+  }
+  .decide-btn {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 2px;
+    padding: 11px 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    border-radius: 12px;
+    color: var(--text);
+  }
+  @media (max-width: 480px) {
+    .decide-btn {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+    }
+  }
+  .decide-btn .d-main {
+    font-size: .95rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .decide-btn .d-sub {
+    font-size: .74rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .decide-btn.ok:hover, .decide-btn.ok.active {
+    border-color: var(--ok-border);
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .decide-btn.ok.active .d-sub { color: var(--ok); }
+
+  .decide-btn.tip:hover, .decide-btn.tip.active {
+    border-color: var(--tip-border);
+    background: var(--tip-bg);
+    color: var(--tip);
+  }
+  .decide-btn.tip.active .d-sub { color: var(--tip); }
+
+  .decide-btn.no:hover, .decide-btn.no.active {
+    border-color: var(--no-border);
+    background: var(--no-bg);
+    color: var(--no);
+  }
+  .decide-btn.no.active .d-sub { color: var(--no); }
+
+  /* ===== Quick Comment Chips & Textarea ===== */
+  .comment-wrap { margin-top: 14px; }
+  .comment-label {
+    font-size: .86rem;
+    font-weight: 700;
+    color: var(--sub);
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .comment-label.req-tip { color: var(--tip); }
+  .comment-label.req-no { color: var(--no); }
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .chip-btn {
+    min-height: 28px;
+    padding: 3px 10px;
+    font-size: .78rem;
+    font-weight: 600;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    color: var(--sub);
+  }
+  .chip-btn:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+    background: var(--brand-soft);
+  }
+  .comment-ta.needs-input {
+    border-color: var(--tip-border);
+    background: #fff;
+  }
+  .comment-ta.needs-input-no {
+    border-color: var(--no-border);
+    background: #fff;
+  }
+
+  /* ===== Boss Result Display ===== */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn {
+    min-height: 34px;
+    padding: 5px 13px;
+    font-size: .85rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid var(--line-strong);
+    color: var(--sub);
+  }
+  .filter-btn.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+  .boss-comment-box {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    white-space: pre-wrap;
+    font-size: .95rem;
+  }
+  .clip-card.suggest .boss-comment-box { border-color: #fcd34d; }
+  .clip-card.rejected .boss-comment-box { border-color: #fca5a5; }
+  .boss-comment-box strong {
+    display: block;
+    font-size: .8rem;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  /* ===== Send-Back Summary List ===== */
+  .checklist {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 12px 0;
+    background: var(--surface);
+  }
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: .88rem;
+  }
+  .checklist-item:last-child { border-bottom: 0; }
+  .checklist-title { font-weight: 600; }
+  .checklist-comment { font-size: .82rem; color: var(--muted); margin-top: 2px; }
+  .checklist-warn {
+    color: var(--no);
+    font-size: .8rem;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .status-banner {
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: .88rem;
+    font-weight: 600;
+    margin: 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .status-banner.ok { background: var(--ok-bg); color: var(--ok); }
+  .status-banner.warn { background: var(--tip-bg); color: var(--tip); }
+  .status-banner.err { background: var(--no-bg); color: var(--no); }
+
+  /* ===== Toast & Utils ===== */
+  .hint { color: var(--muted); font-size: .86rem; margin: 4px 0 0; }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    background: #0f172a;
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-size: .9rem;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .25);
+    opacity: 0;
+    transition: opacity .2s, transform .2s;
+    pointer-events: none;
+    z-index: 100;
+    max-width: 92vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .hidden { display: none !important; }
 </style>
 </head>
 <body>
+
 <header>
-  <h1 id="pageTitle">ส่งงานคลิปประจำสัปดาห์</h1>
-  <p id="pageSub">กรอกรายการคลิป แล้วสร้างลิงก์ส่งให้เจ้านายตรวจ</p>
+  <div class="header-inner">
+    <div class="mode-pill" id="modePill">📹 โหมดผู้ส่งงาน</div>
+    <h1 id="pageTitle">ส่งงานคลิปแนวตั้งประจำสัปดาห์</h1>
+    <p id="pageSub">กรอกลิงก์คลิปจาก Google Drive แล้วสร้างลิงก์ส่งให้เจ้านายตรวจ</p>
+  </div>
 </header>
 
 <main>
-  <!-- ===== โหมดผู้ส่ง ===== -->
+  <!-- ==================== โหมดผู้ส่งงาน ==================== -->
   <section id="editor">
     <div class="card">
-      <h2>ข้อมูลการส่งงาน</h2>
-      <div class="row">
-        <div><label for="week">สัปดาห์</label><input id="week" placeholder="เช่น 1–7 ธ.ค. 2026"></div>
-        <div><label for="sender">ชื่อผู้ส่ง</label><input id="sender" placeholder="ชื่อของคุณ"></div>
+      <div class="step-head">
+        <span class="step-num">1</span>
+        <div>
+          <h2>ข้อมูลรอบส่งงาน</h2>
+          <p class="step-sub">ระบุสัปดาห์และชื่อโปรเจกต์เพื่อให้เจ้านายรู้ว่าเป็นงานชุดไหน</p>
+        </div>
       </div>
+
+      <div class="row">
+        <div>
+          <div class="label-row">
+            <label for="week">สัปดาห์ที่ส่ง</label>
+            <button type="button" class="btn-ghost btn-sm" id="fillWeek">ใส่สัปดาห์นี้</button>
+          </div>
+          <input id="week" placeholder="เช่น 30 พ.ย. – 6 ธ.ค. 2026">
+        </div>
+        <div>
+          <label for="sender">ชื่อผู้ส่ง</label>
+          <input id="sender" placeholder="ชื่อของคุณ">
+        </div>
+      </div>
+
       <label for="project">ชื่อโปรเจกต์ / ช่อง</label>
       <input id="project" placeholder="เช่น Hillsborough">
+
       <label for="note">ข้อความถึงเจ้านาย (ไม่บังคับ)</label>
-      <textarea id="note" placeholder="เช่น สัปดาห์นี้มี 5 คลิป รบกวนตรวจภายในวันศุกร์ครับ"></textarea>
+      <textarea id="note" placeholder="เช่น สัปดาห์นี้มี 4 คลิปแนวตั้ง รบกวนตรวจภายในวันศุกร์ครับ"></textarea>
     </div>
 
     <div class="card">
-      <h2>รายการคลิป</h2>
-      <p class="hint">📁 Google Drive: คลิกขวาที่ไฟล์ → แชร์ → ตั้ง "ทุกคนที่มีลิงก์" เป็น "ผู้มีสิทธิ์อ่าน" → คัดลอกลิงก์ มาวาง ไม่อย่างนั้นเจ้านายจะเปิดคลิปไม่ได้ (วางลิงก์โฟลเดอร์ก็ได้ ถ้าส่งทั้งโฟลเดอร์)</p>
-      <div id="clipList"></div>
-      <div class="actions">
-        <button class="btn-ghost" id="addClip">+ เพิ่มคลิป</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>ส่งให้เจ้านาย</h2>
-      <p class="hint">กดสร้างลิงก์ แล้วส่งลิงก์นี้ให้เจ้านายทาง LINE หรืออีเมล ข้อมูลคลิปอยู่ในลิงก์เอง ไม่ได้เก็บบนเซิร์ฟเวอร์</p>
-      <div class="actions">
-        <button class="btn" id="makeLink">สร้างลิงก์ให้เจ้านาย</button>
-        <button class="btn-ghost" id="clearAll">ล้างข้อมูลทั้งหมด</button>
-      </div>
-      <div id="shareOut" class="hidden">
-        <div class="linkbox" id="shareLink"></div>
-        <div class="actions">
-          <button class="btn" id="copyShare">คัดลอกลิงก์</button>
-          <button class="btn-ghost" id="lineShare">ส่งทาง LINE</button>
-          <button class="btn-ghost" id="mailShare">ส่งทางอีเมล</button>
-          <button class="btn-ghost" id="previewShare">ดูตัวอย่างหน้าเจ้านาย</button>
+      <div class="step-head">
+        <span class="step-num">2</span>
+        <div>
+          <h2>วางลิงก์คลิปแนวตั้ง (9:16)</h2>
+          <p class="step-sub">รองรับคลิปแนวตั้งจาก Google Drive, YouTube Shorts และ TikTok</p>
         </div>
+      </div>
+
+      <div class="guide-box">
+        <div class="guide-title">📁 วิธีแชร์คลิปจาก Google Drive ให้เจ้านายเปิดดูได้ทันที</div>
+        <ol class="guide-steps">
+          <li><span class="guide-dot">1</span>คลิกขวาที่ไฟล์คลิป → แชร์</li>
+          <li><span class="guide-dot">2</span>ตั้งสิทธิ์เป็น <b>“ทุกคนที่มีลิงก์ · ผู้มีสิทธิ์อ่าน”</b></li>
+          <li><span class="guide-dot">3</span>กดคัดลอกลิงก์แล้วมาวางด้านล่าง</li>
+        </ol>
+      </div>
+
+      <div id="clipList"></div>
+      <button type="button" class="btn-add-full" id="addClip">+ เพิ่มคลิปถัดไป</button>
+    </div>
+
+    <div class="card">
+      <div class="step-head">
+        <span class="step-num">3</span>
+        <div>
+          <h2>สร้างลิงก์ส่งให้เจ้านาย</h2>
+          <p class="step-sub">ข้อมูลคลิปทั้งหมดอยู่ในลิงก์ที่สร้าง ไม่ได้เก็บบนเซิร์ฟเวอร์</p>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:0">
+        <button type="button" class="btn" id="makeLink">✨ สร้างลิงก์ให้เจ้านาย</button>
+        <button type="button" class="btn-outline" id="clearAll">ล้างข้อมูลทั้งหมด</button>
+      </div>
+
+      <div id="shareOut" class="share-success hidden">
+        <div class="share-success-head">✅ สร้างลิงก์เรียบร้อย พร้อมส่งให้เจ้านายแล้ว</div>
+        <div class="hint" style="color:#166534">เลือกส่งทาง LINE หรือคัดลอกข้อความด้านล่างไปวางในแชทได้เลย</div>
+        <div class="share-msg-preview" id="shareMsgPreview"></div>
+        <div class="actions" style="margin-top:0">
+          <button type="button" class="btn-line" id="lineShare">ส่งทาง LINE</button>
+          <button type="button" class="btn" id="copyShare">📋 คัดลอกข้อความ + ลิงก์</button>
+          <button type="button" class="btn-outline" id="mailShare">ส่งทางอีเมล</button>
+          <button type="button" class="btn-ghost" id="previewShare">👁️ ดูตัวอย่างหน้าเจ้านาย</button>
+        </div>
+        <details class="raw-link">
+          <summary>ดูลิงก์แบบเต็ม</summary>
+          <div class="linkbox" id="shareLink"></div>
+        </details>
       </div>
     </div>
   </section>
 
-  <!-- ===== โหมดเจ้านายตรวจ / ดูผล ===== -->
+  <!-- ==================== โหมดเจ้านายตรวจ / โหมดดูผล ==================== -->
   <section id="reviewer" class="hidden">
+    <!-- ข้อมูลหัวเรื่อง -->
     <div class="card">
-      <h2 id="rvInfo"></h2>
-      <div class="clip-meta" id="rvMeta"></div>
-      <p id="rvNote" class="hidden" style="white-space:pre-wrap;margin:10px 0 0"></p>
+      <h2 id="rvInfo" style="margin:0;font-size:1.25rem"></h2>
+      <div class="meta-row" id="rvMeta"></div>
+      <div id="rvNote" class="callout callout-sender hidden"></div>
+      <div id="rvBossOverall" class="callout callout-boss hidden"></div>
     </div>
 
-    <div class="card">
-      <div class="summary">
-        <div><b id="sTotal">0</b>ทั้งหมด</div>
-        <div style="color:var(--ok)"><b id="sOk">0</b>อนุมัติ</div>
-        <div style="color:var(--no)"><b id="sNo">0</b>ไม่ผ่าน</div>
-        <div style="color:var(--tip)"><b id="sTip">0</b>มีข้อแนะนำ</div>
+    <!-- แถบความคืบหน้าติดด้านบน (เฉพาะโหมดเจ้านายตรวจ) -->
+    <div id="stickyProgress" class="sticky-bar">
+      <div class="sticky-top">
+        <div class="progress-label">
+          <span id="progressText">ตรวจแล้ว 0 / 0 คลิป</span>
+        </div>
+        <div class="stat-pills">
+          <span class="stat-pill ok">✅ <b id="pOk">0</b></span>
+          <span class="stat-pill tip">💡 <b id="pTip">0</b></span>
+          <span class="stat-pill no">❌ <b id="pNo">0</b></span>
+          <span class="stat-pill">⏳ <b id="pWait">0</b></span>
+          <button type="button" class="btn-ghost btn-sm" id="jumpToSend">ไปส่งผลกลับ ↓</button>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="jump-strip" id="jumpStrip"></div>
+
+    <!-- กล่องสรุปตัวเลข (เฉพาะโหมดดูผล) -->
+    <div id="resultSummaryCard" class="card hidden">
+      <div class="summary-grid">
+        <div class="summary-box"><b id="sTotal">0</b><span>คลิปทั้งหมด</span></div>
+        <div class="summary-box ok"><b id="sOk">0</b><span>✅ อนุมัติ</span></div>
+        <div class="summary-box tip"><b id="sTip">0</b><span>💡 มีข้อแนะนำ</span></div>
+        <div class="summary-box no"><b id="sNo">0</b><span>❌ ไม่ผ่าน</span></div>
+      </div>
+      <div class="filter-bar" id="filterBar" style="margin-top:14px;margin-bottom:0">
+        <button type="button" class="filter-btn active" data-filter="all">ทั้งหมด</button>
+        <button type="button" class="filter-btn" data-filter="approved">✅ อนุมัติ</button>
+        <button type="button" class="filter-btn" data-filter="suggest">💡 มีข้อแนะนำ</button>
+        <button type="button" class="filter-btn" data-filter="rejected">❌ ไม่ผ่าน</button>
       </div>
     </div>
 
-    <div class="card">
-      <h2 id="rvListTitle">คลิปที่ต้องตรวจ</h2>
-      <div id="rvList"></div>
-    </div>
+    <!-- รายการคลิปแต่ละใบ -->
+    <div id="rvList"></div>
 
+    <!-- กล่องส่งผลตรวจกลับ (เฉพาะโหมดเจ้านายตรวจ) -->
     <div class="card" id="sendBack">
-      <h2>ส่งผลตรวจกลับ</h2>
-      <label for="overall">ความเห็นรวม (ไม่บังคับ)</label>
-      <textarea id="overall" placeholder="เช่น ภาพรวมดีมาก สัปดาห์หน้าเพิ่มซับไตเติลด้วย"></textarea>
-      <p class="hint" id="pendingHint"></p>
+      <div class="step-head">
+        <span class="step-num">✓</span>
+        <div>
+          <h2>สรุปและส่งผลตรวจกลับให้ทีม</h2>
+          <p class="step-sub">ตรวจเช็กสรุปด้านล่าง แล้วกดส่งกลับทาง LINE หรือคัดลอกข้อความได้เลย</p>
+        </div>
+      </div>
+
+      <div class="checklist" id="sendChecklist"></div>
+
+      <label for="overall">ความเห็นรวมประจำสัปดาห์ (ไม่บังคับ)</label>
+      <textarea id="overall" placeholder="เช่น ภาพรวมดีมาก สัปดาห์หน้าเพิ่มซับไตเติลตัวใหญ่ขึ้นอีกนิด"></textarea>
+
+      <div id="sendStatusBanner" class="status-banner warn"></div>
+
       <div class="actions">
-        <button class="btn" id="copyResult">คัดลอกผลตรวจ (ข้อความ + ลิงก์)</button>
-        <button class="btn-ghost" id="lineResult">ส่งผลทาง LINE</button>
-        <button class="btn-ghost" id="mailResult">ส่งผลทางอีเมล</button>
+        <button type="button" class="btn-line" id="lineResult">ส่งผลกลับทาง LINE</button>
+        <button type="button" class="btn" id="copyResult">📋 คัดลอกผลตรวจ (ข้อความ + ลิงก์)</button>
+        <button type="button" class="btn-outline" id="mailResult">ส่งผลทางอีเมล</button>
       </div>
     </div>
 
+    <!-- ปุ่มกลับไปสร้างชุดใหม่ (เฉพาะโหมดดูผล) -->
     <div class="card hidden" id="resultFooter">
-      <div class="actions">
-        <button class="btn-ghost" id="backToEditor">กลับไปหน้าส่งงาน</button>
+      <div class="actions" style="margin-top:0">
+        <button type="button" class="btn" id="backToEditor">สร้างรอบส่งงานใหม่</button>
       </div>
     </div>
   </section>
 </main>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
   const STORE = "clipReview.draft.v1";
+
   const STATUS = {
     approved: { label: "อนุมัติ", icon: "✅" },
-    rejected: { label: "ไม่ผ่าน", icon: "❌" },
     suggest:  { label: "มีข้อแนะนำ", icon: "💡" },
+    rejected: { label: "ไม่ผ่าน", icon: "❌" },
     "":       { label: "รอตรวจ", icon: "⏳" }
   };
 
-  // ---------- encoding (รองรับภาษาไทย) ----------
+  const QUICK_CHIPS = [
+    "ปรับเสียง/เพลง",
+    "แก้ข้อความ/ซับไตเติล",
+    "ตัดให้กระชับขึ้น",
+    "ปรับต้นคลิปให้น่าสนใจขึ้น",
+    "ปรับภาพ/สี"
+  ];
+
+  // ---------- Encoding (รองรับภาษาไทยและเข้ากันได้กับลิงก์เดิม 100%) ----------
   const enc = (obj) => {
     const bytes = new TextEncoder().encode(JSON.stringify(obj));
-    let bin = ""; bytes.forEach((b) => bin += String.fromCharCode(b));
+    let bin = "";
+    bytes.forEach((b) => { bin += String.fromCharCode(b); });
     return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   };
   const dec = (str) => {
@@ -182,196 +1129,753 @@
   const baseUrl = () => location.href.split("#")[0];
 
   const toast = (msg) => {
-    const t = $("toast"); t.textContent = msg; t.classList.add("show");
-    clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 1800);
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast.h);
+    toast.h = setTimeout(() => t.classList.remove("show"), 2200);
   };
-  const copy = async (text) => {
-    try { await navigator.clipboard.writeText(text); }
-    catch { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
-    toast("คัดลอกแล้ว");
-  };
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-  const safeUrl = (u) => /^https?:\/\//i.test(u || "") ? u : "";
-  const openLine = (text) => window.open("https://line.me/R/share?text=" + encodeURIComponent(text), "_blank");
-  const openMail = (subject, body) => location.href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 
-  // ---------- ตัวแสดงคลิป ----------
-  function embedFor(url) {
-    url = safeUrl(url); if (!url) return "";
-    let m;
-    if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/))) {
-      const vertical = /shorts\//.test(url);
-      return `<div class="embed ${vertical ? "vertical" : ""}"><iframe src="https://www.youtube.com/embed/${m[1]}" allowfullscreen loading="lazy"></iframe></div>`;
+  const copy = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
     }
-    if ((m = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/)) || (m = url.match(/drive\.google\.com\/open\?id=([\w-]+)/))) {
-      return `<div class="embed"><iframe src="https://drive.google.com/file/d/${m[1]}/preview" allow="autoplay" allowfullscreen loading="lazy"></iframe></div>`;
+    toast("คัดลอกเรียบร้อยแล้ว");
+  };
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+
+  const safeUrl = (u) => /^https?:\/\//i.test((u || "").trim()) ? u.trim() : "";
+  const openLine = (text) => window.open("https://line.me/R/share?text=" + encodeURIComponent(text), "_blank");
+  const openMail = (subject, body) => {
+    location.href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  };
+
+  // ---------- ตรวจสอบและแปลงลิงก์คลิป (ตั้งค่าเริ่มต้นเป็นแนวตั้ง 9:16) ----------
+  function parseMedia(rawUrl) {
+    const url = safeUrl(rawUrl);
+    if (!url) return { type: "none", url: "", embedUrl: "", label: "" };
+    let m;
+    if ((m = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/)) ||
+        (m = url.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([\w-]+)/))) {
+      return {
+        type: "video",
+        source: "drive",
+        url,
+        embedUrl: `https://drive.google.com/file/d/${m[1]}/preview`,
+        defaultRatio: "vertical",
+        label: "Google Drive"
+      };
     }
     if ((m = url.match(/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/([\w-]+)/))) {
-      return `<div class="embed" style="background:#fff;border:1px solid var(--line)"><iframe src="https://drive.google.com/embeddedfolderview?id=${m[1]}#grid" loading="lazy"></iframe></div>`;
+      return {
+        type: "folder",
+        source: "drive-folder",
+        url,
+        embedUrl: `https://drive.google.com/embeddedfolderview?id=${m[1]}#grid`,
+        defaultRatio: "folder",
+        label: "โฟลเดอร์ Drive"
+      };
+    }
+    if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/))) {
+      return {
+        type: "video",
+        source: "youtube",
+        url,
+        embedUrl: `https://www.youtube.com/embed/${m[1]}`,
+        defaultRatio: "vertical",
+        label: /shorts\//.test(url) ? "YouTube Shorts" : "YouTube"
+      };
     }
     if ((m = url.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/))) {
-      return `<div class="embed vertical"><iframe src="https://www.tiktok.com/embed/v2/${m[1]}" allowfullscreen loading="lazy"></iframe></div>`;
+      return {
+        type: "video",
+        source: "tiktok",
+        url,
+        embedUrl: `https://www.tiktok.com/embed/v2/${m[1]}`,
+        defaultRatio: "vertical",
+        label: "TikTok"
+      };
     }
-    return "";
+    return { type: "link", source: "other", url, embedUrl: "", defaultRatio: "vertical", label: "ลิงก์ภายนอก" };
   }
 
-  // ================= โหมดผู้ส่ง =================
+  function mediaBadgeHtml(rawUrl) {
+    const trimmed = (rawUrl || "").trim();
+    if (!trimmed) return "";
+    if (!safeUrl(trimmed)) return `<span class="url-status err">⚠ ลิงก์ต้องขึ้นต้นด้วย https://</span>`;
+    const info = parseMedia(trimmed);
+    if (info.type === "video") return `<span class="url-status ok">✓ ${info.label} · แนวตั้ง 9:16</span>`;
+    if (info.type === "folder") return `<span class="url-status ok">✓ ${info.label}</span>`;
+    return `<span class="url-status warn">🔗 ลิงก์เปิดแท็บใหม่</span>`;
+  }
+
+  function buildMediaColumn(rawUrl, clipIndex, ratioOverride) {
+    const info = parseMedia(rawUrl);
+    if (info.type === "none") {
+      return {
+        gridClass: "no-media",
+        html: `<div class="media-placeholder">ยังไม่ได้ใส่ลิงก์คลิป</div>`
+      };
+    }
+    if (info.type === "folder") {
+      return {
+        gridClass: "is-folder",
+        html: `
+          <div class="media-col">
+            <div class="phone-frame folder">
+              <iframe src="${esc(info.embedUrl)}" loading="lazy" title="โฟลเดอร์คลิปที่ ${clipIndex + 1}"></iframe>
+            </div>
+            <div class="media-toolbar">
+              <span class="hint" style="margin:0">📁 แสดงไฟล์ในโฟลเดอร์ Google Drive</span>
+              <a class="open-ext" href="${esc(info.url)}" target="_blank" rel="noopener">เปิดโฟลเดอร์ใน Drive ↗</a>
+            </div>
+          </div>`
+      };
+    }
+    if (info.type === "video") {
+      const ratio = ratioOverride || "vertical";
+      const isLand = ratio === "landscape";
+      return {
+        gridClass: isLand ? "is-landscape" : "",
+        html: `
+          <div class="media-col">
+            <div class="phone-frame ${isLand ? "landscape" : ""}" data-frame="${clipIndex}">
+              <iframe src="${esc(info.embedUrl)}" allow="autoplay; fullscreen" loading="lazy" title="คลิปที่ ${clipIndex + 1}"></iframe>
+            </div>
+            <div class="media-toolbar">
+              <div class="ratio-toggle" role="group" aria-label="สัดส่วนหน้าจอคลิป">
+                <button type="button" class="${!isLand ? "active" : ""}" data-ratio="vertical" data-ri="${clipIndex}">แนวตั้ง 9:16</button>
+                <button type="button" class="${isLand ? "active" : ""}" data-ratio="landscape" data-ri="${clipIndex}">แนวนอน 16:9</button>
+              </div>
+              <a class="open-ext" href="${esc(info.url)}" target="_blank" rel="noopener">เปิดเต็มจอ ↗</a>
+            </div>
+          </div>`
+      };
+    }
+    return {
+      gridClass: "no-media",
+      html: `
+        <div class="media-placeholder">
+          ไม่สามารถฝังเล่นบนหน้านี้โดยตรงได้<br>
+          <a class="open-ext" style="margin-top:6px" href="${esc(info.url)}" target="_blank" rel="noopener">▶ เปิดคลิปในแท็บใหม่ ↗</a>
+        </div>`
+    };
+  }
+
+  function formatCurrentWeekThai() {
+    const months = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+    const now = new Date();
+    const day = now.getDay();
+    const diffToMon = (day === 0 ? -6 : 1 - day);
+    const mon = new Date(now);
+    mon.setDate(now.getDate() + diffToMon);
+    const sun = new Date(mon);
+    sun.setDate(mon.getDate() + 6);
+    const y = sun.getFullYear();
+    if (mon.getMonth() === sun.getMonth()) {
+      return `${mon.getDate()}–${sun.getDate()} ${months[sun.getMonth()]} ${y}`;
+    }
+    return `${mon.getDate()} ${months[mon.getMonth()]} – ${sun.getDate()} ${months[sun.getMonth()]} ${y}`;
+  }
+
+  // ==================== โหมดผู้ส่งงาน ====================
   let draft = { week: "", sender: "", project: "", note: "", clips: [] };
-  try { const s = localStorage.getItem(STORE); if (s) draft = JSON.parse(s); } catch {}
-  if (!draft.clips.length) draft.clips.push({ title: "", url: "", desc: "" });
-  const save = () => { try { localStorage.setItem(STORE, JSON.stringify(draft)); } catch {} };
+  try {
+    const saved = localStorage.getItem(STORE);
+    if (saved) draft = JSON.parse(saved);
+  } catch {}
+  if (!Array.isArray(draft.clips) || !draft.clips.length) {
+    draft.clips = [{ title: "", url: "", desc: "" }];
+  }
+  const previewOpen = new Set();
+
+  const saveDraft = () => {
+    try { localStorage.setItem(STORE, JSON.stringify(draft)); } catch {}
+  };
 
   function renderEditor() {
-    ["week", "sender", "project", "note"].forEach((k) => $(k).value = draft[k] || "");
-    $("clipList").innerHTML = draft.clips.map((c, i) => `
-      <div class="clip-edit">
-        <span class="num">คลิปที่ ${i + 1}</span>
-        ${draft.clips.length > 1 ? `<button class="btn-danger-ghost del" data-del="${i}">ลบ</button>` : ""}
-        <label>ชื่อคลิป</label>
-        <input data-i="${i}" data-k="title" value="${esc(c.title)}" placeholder="เช่น EP.12 รีวิวร้านกาแฟ">
-        <label>ลิงก์คลิปจาก Google Drive (หรือ YouTube / TikTok)</label>
-        <input data-i="${i}" data-k="url" value="${esc(c.url)}" placeholder="https://drive.google.com/file/d/.../view">
-        <label>รายละเอียด / สิ่งที่อยากให้ดู (ไม่บังคับ)</label>
-        <textarea data-i="${i}" data-k="desc" placeholder="เช่น ลงวันพุธ 18:00 / ช่วงนาทีที่ 1:20 ใส่เพลงใหม่">${esc(c.desc)}</textarea>
-      </div>`).join("");
+    ["week", "sender", "project", "note"].forEach((k) => { $(k).value = draft[k] || ""; });
+    $("clipList").innerHTML = draft.clips.map((c, i) => {
+      const info = parseMedia(c.url);
+      const canPreview = info.type === "video" || info.type === "folder";
+      const isOpen = previewOpen.has(i) && canPreview;
+      return `
+        <div class="clip-edit" data-edit-card="${i}">
+          <div class="clip-edit-top">
+            <div class="clip-edit-left">
+              <span class="clip-num-pill">คลิปที่ ${i + 1}</span>
+              <span data-url-badge="${i}">${mediaBadgeHtml(c.url)}</span>
+            </div>
+            <div class="clip-edit-actions">
+              <button type="button" class="btn-ghost btn-sm ${canPreview ? "" : "hidden"}" data-toggle-preview="${i}">
+                ${isOpen ? "ซ่อนตัวอย่าง" : "▶ ลองดูคลิป"}
+              </button>
+              ${draft.clips.length > 1 ? `<button type="button" class="btn-danger-ghost" data-del="${i}">ลบ</button>` : ""}
+            </div>
+          </div>
+
+          <label>ชื่อคลิป</label>
+          <input data-i="${i}" data-k="title" value="${esc(c.title)}" placeholder="เช่น EP.12 พาชมบรรยากาศร้าน">
+
+          <label>ลิงก์คลิปจาก Google Drive</label>
+          <input data-i="${i}" data-k="url" value="${esc(c.url)}" placeholder="วางลิงก์ https://drive.google.com/file/d/.../view">
+
+          <label>รายละเอียด / จุดที่อยากให้เจ้านายช่วยดู (ไม่บังคับ)</label>
+          <textarea data-i="${i}" data-k="desc" placeholder="เช่น ลงวันพุธ 18:00 / ช่วยเช็กซับช่วงต้นคลิป">${esc(c.desc)}</textarea>
+
+          <div class="editor-preview-wrap ${isOpen ? "" : "hidden"}" data-preview-box="${i}">
+            ${isOpen ? buildMediaColumn(c.url, i, "vertical").html : ""}
+          </div>
+        </div>`;
+    }).join("");
   }
 
-  ["week", "sender", "project", "note"].forEach((k) => $(k).addEventListener("input", (e) => { draft[k] = e.target.value; save(); }));
+  ["week", "sender", "project", "note"].forEach((k) => {
+    $(k).addEventListener("input", (e) => {
+      draft[k] = e.target.value;
+      saveDraft();
+    });
+  });
+
+  $("fillWeek").onclick = () => {
+    draft.week = formatCurrentWeekThai();
+    $("week").value = draft.week;
+    saveDraft();
+    toast("ใส่วันที่สัปดาห์นี้ให้แล้ว");
+  };
+
   $("clipList").addEventListener("input", (e) => {
-    const { i, k } = e.target.dataset; if (i === undefined) return;
-    draft.clips[+i][k] = e.target.value; save();
+    const { i, k } = e.target.dataset;
+    if (i === undefined) return;
+    const idx = +i;
+    draft.clips[idx][k] = e.target.value;
+    saveDraft();
+    if (k === "url") {
+      const badge = $("clipList").querySelector(`[data-url-badge="${idx}"]`);
+      if (badge) badge.innerHTML = mediaBadgeHtml(e.target.value);
+      const info = parseMedia(e.target.value);
+      const canPreview = info.type === "video" || info.type === "folder";
+      const btn = $("clipList").querySelector(`[data-toggle-preview="${idx}"]`);
+      if (btn) btn.classList.toggle("hidden", !canPreview);
+      if (previewOpen.has(idx)) {
+        const box = $("clipList").querySelector(`[data-preview-box="${idx}"]`);
+        if (box) {
+          if (canPreview) {
+            box.innerHTML = buildMediaColumn(e.target.value, idx, "vertical").html;
+            box.classList.remove("hidden");
+          } else {
+            previewOpen.delete(idx);
+            box.innerHTML = "";
+            box.classList.add("hidden");
+          }
+        }
+      }
+    }
   });
+
   $("clipList").addEventListener("click", (e) => {
-    const d = e.target.dataset.del; if (d === undefined) return;
-    draft.clips.splice(+d, 1); save(); renderEditor();
+    const delBtn = e.target.closest("[data-del]");
+    if (delBtn) {
+      const idx = +delBtn.dataset.del;
+      draft.clips.splice(idx, 1);
+      previewOpen.clear();
+      saveDraft();
+      renderEditor();
+      return;
+    }
+    const prevBtn = e.target.closest("[data-toggle-preview]");
+    if (prevBtn) {
+      const idx = +prevBtn.dataset.togglePreview;
+      if (previewOpen.has(idx)) previewOpen.delete(idx);
+      else previewOpen.add(idx);
+      renderEditor();
+      return;
+    }
+    const ratioBtn = e.target.closest("[data-ratio]");
+    if (ratioBtn) {
+      const ratio = ratioBtn.dataset.ratio;
+      const ri = ratioBtn.dataset.ri;
+      const box = $("clipList").querySelector(`[data-preview-box="${ri}"]`);
+      if (box) {
+        const frame = box.querySelector(".phone-frame");
+        if (frame) frame.classList.toggle("landscape", ratio === "landscape");
+        box.querySelectorAll("[data-ratio]").forEach((b) => b.classList.toggle("active", b.dataset.ratio === ratio));
+      }
+    }
   });
-  $("addClip").onclick = () => { draft.clips.push({ title: "", url: "", desc: "" }); save(); renderEditor(); };
+
+  $("addClip").onclick = () => {
+    draft.clips.push({ title: "", url: "", desc: "" });
+    saveDraft();
+    renderEditor();
+    const cards = $("clipList").querySelectorAll(".clip-edit");
+    const last = cards[cards.length - 1];
+    if (last) {
+      last.scrollIntoView({ behavior: "smooth", block: "center" });
+      last.querySelector('input[data-k="title"]')?.focus();
+    }
+  };
+
   $("clearAll").onclick = () => {
-    if (!confirm("ล้างข้อมูลที่กรอกไว้ทั้งหมด?")) return;
+    if (!confirm("ล้างข้อมูลที่กรอกไว้ทั้งหมดใช่ไหม?")) return;
     draft = { week: "", sender: "", project: "", note: "", clips: [{ title: "", url: "", desc: "" }] };
-    save(); renderEditor(); $("shareOut").classList.add("hidden");
+    previewOpen.clear();
+    saveDraft();
+    renderEditor();
+    $("shareOut").classList.add("hidden");
+    toast("ล้างข้อมูลแล้ว");
   };
 
   let shareUrl = "";
-  const shareText = () => `📹 ส่งงานคลิป${draft.project ? " " + draft.project : ""} สัปดาห์ ${draft.week || "-"}\nจาก: ${draft.sender || "-"}\nจำนวน ${draft.clips.length} คลิป\n\nกดเพื่อตรวจ อนุมัติ / ไม่ผ่าน / ให้ข้อแนะนำ:\n${shareUrl}`;
+  let shareCount = 0;
+  const shareText = () =>
+    `📹 ส่งงานคลิปแนวตั้ง${draft.project ? " " + draft.project : ""} สัปดาห์ ${draft.week || "-"}\n` +
+    `จาก: ${draft.sender || "-"} · จำนวน ${shareCount} คลิป\n\n` +
+    `กดลิงก์เพื่อดูคลิปและกด อนุมัติ / มีข้อแนะนำ / ไม่ผ่าน:\n${shareUrl}`;
 
   $("makeLink").onclick = () => {
     const clips = draft.clips.filter((c) => c.title.trim() || c.url.trim());
-    if (!clips.length) return toast("กรอกคลิปอย่างน้อย 1 คลิปก่อน");
-    const bad = clips.find((c) => c.url.trim() && !safeUrl(c.url.trim()));
-    if (bad) return toast("ลิงก์ต้องขึ้นต้นด้วย http:// หรือ https://");
-    const pkg = { v: 1, id: Date.now().toString(36), week: draft.week, sender: draft.sender, project: draft.project, note: draft.note,
-      clips: clips.map((c) => ({ t: c.title.trim(), u: c.url.trim(), d: c.desc.trim() })) };
+    if (!clips.length) return toast("กรุณากรอกคลิปอย่างน้อย 1 คลิปก่อน");
+    const badIdx = clips.findIndex((c) => c.url.trim() && !safeUrl(c.url));
+    if (badIdx >= 0) return toast(`คลิปที่ ${badIdx + 1}: ลิงก์ต้องขึ้นต้นด้วย https://`);
+
+    shareCount = clips.length;
+    const pkg = {
+      v: 1,
+      id: Date.now().toString(36),
+      week: draft.week.trim(),
+      sender: draft.sender.trim(),
+      project: draft.project.trim(),
+      note: draft.note.trim(),
+      clips: clips.map((c) => ({ t: c.title.trim(), u: c.url.trim(), d: c.desc.trim() }))
+    };
     shareUrl = baseUrl() + "#review=" + enc(pkg);
     $("shareLink").textContent = shareUrl;
+    $("shareMsgPreview").textContent =
+      `📹 ส่งงานคลิปแนวตั้ง${pkg.project ? " " + pkg.project : ""} สัปดาห์ ${pkg.week || "-"}\n` +
+      `จาก: ${pkg.sender || "-"} · จำนวน ${shareCount} คลิป\n` +
+      `กดลิงก์เพื่อดูคลิปและกด อนุมัติ / มีข้อแนะนำ / ไม่ผ่าน: [ลิงก์แนบอัตโนมัติ]`;
     $("shareOut").classList.remove("hidden");
-    if (shareUrl.length > 6000) toast("ลิงก์ยาวมาก แนะนำให้แบ่งส่งเป็น 2 ชุด");
+    $("shareOut").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (shareUrl.length > 6000) toast("ลิงก์ค่อนข้างยาว แนะนำแบ่งส่งเป็น 2 ชุดถ้ามีหลายคลิป");
+    else toast("สร้างลิงก์ให้เจ้านายแล้ว");
   };
+
   $("copyShare").onclick = () => copy(shareText());
   $("lineShare").onclick = () => openLine(shareText());
   $("mailShare").onclick = () => openMail(`ส่งงานคลิปสัปดาห์ ${draft.week || ""}`, shareText());
   $("previewShare").onclick = () => window.open(shareUrl, "_blank");
 
-  // ================= โหมดเจ้านาย =================
+  // ==================== โหมดเจ้านายตรวจ / โหมดดูผล ====================
   function startReview(pkg, result) {
     const readOnly = !!result;
     const key = "clipReview.answers." + pkg.id;
     let ans = result || { s: [], c: [], o: "" };
-    if (!readOnly) { try { const s = localStorage.getItem(key); if (s) ans = JSON.parse(s); } catch {} }
-    const saveAns = () => { if (!readOnly) try { localStorage.setItem(key, JSON.stringify(ans)); } catch {} };
+    if (!readOnly) {
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved) ans = JSON.parse(saved);
+      } catch {}
+    }
+    if (!Array.isArray(ans.s)) ans.s = [];
+    if (!Array.isArray(ans.c)) ans.c = [];
+
+    const saveAns = () => {
+      if (!readOnly) {
+        try { localStorage.setItem(key, JSON.stringify(ans)); } catch {}
+      }
+    };
 
     $("editor").classList.add("hidden");
     $("reviewer").classList.remove("hidden");
-    $("pageTitle").textContent = readOnly ? "ผลตรวจคลิปจากเจ้านาย" : "ตรวจคลิปประจำสัปดาห์";
-    $("pageSub").textContent = readOnly ? "สรุปผลการตรวจแต่ละคลิป" : "ดูคลิป แล้วกดอนุมัติ ไม่ผ่าน หรือให้ข้อแนะนำ";
+
+    $("modePill").textContent = readOnly ? "📋 ผลตรวจคลิปจากเจ้านาย" : "👀 โหมดเจ้านายตรวจคลิป";
+    $("pageTitle").textContent = readOnly ? "สรุปผลตรวจคลิปประจำสัปดาห์" : "ตรวจคลิปแนวตั้งประจำสัปดาห์";
+    $("pageSub").textContent = readOnly
+      ? "ดูสถานะและความเห็นจากเจ้านายสำหรับแต่ละคลิป"
+      : "ดูคลิปด้านซ้าย แล้วกด อนุมัติ / มีข้อแนะนำ / ไม่ผ่าน ด้านขวา";
+
     $("rvInfo").textContent = `${pkg.project ? pkg.project + " · " : ""}สัปดาห์ ${pkg.week || "-"}`;
-    $("rvMeta").textContent = `ส่งโดย ${pkg.sender || "-"} · ${pkg.clips.length} คลิป`;
-    if (pkg.note) { $("rvNote").textContent = "💬 " + pkg.note; $("rvNote").classList.remove("hidden"); }
-    $("rvListTitle").textContent = readOnly ? "ผลตรวจรายคลิป" : "คลิปที่ต้องตรวจ";
+    $("rvMeta").innerHTML = `<span>👤 ส่งโดย <b>${esc(pkg.sender || "-")}</b></span><span>🎬 ทั้งหมด <b>${pkg.clips.length} คลิป</b></span>`;
+
+    if (pkg.note) {
+      $("rvNote").innerHTML = `<span class="callout-label">💬 ข้อความจากผู้ส่ง</span>${esc(pkg.note)}`;
+      $("rvNote").classList.remove("hidden");
+    }
+
     if (readOnly) {
+      $("stickyProgress").classList.add("hidden");
+      $("jumpStrip").classList.add("hidden");
       $("sendBack").classList.add("hidden");
+      $("resultSummaryCard").classList.remove("hidden");
       $("resultFooter").classList.remove("hidden");
-      if (ans.o) { $("rvNote").textContent = (pkg.note ? "💬 " + pkg.note + "\n\n" : "") + "🗒️ ความเห็นรวมจากเจ้านาย: " + ans.o; $("rvNote").classList.remove("hidden"); }
-    }
-    $("overall").value = ans.o || "";
-
-    function updateSummary() {
-      const s = pkg.clips.map((_, i) => ans.s[i] || "");
-      $("sTotal").textContent = s.length;
-      $("sOk").textContent = s.filter((x) => x === "approved").length;
-      $("sNo").textContent = s.filter((x) => x === "rejected").length;
-      $("sTip").textContent = s.filter((x) => x === "suggest").length;
-      const pending = s.filter((x) => !x).length;
-      $("pendingHint").textContent = pending ? `ยังไม่ได้ตรวจ ${pending} คลิป` : "ตรวจครบทุกคลิปแล้ว ✔";
+      if (ans.o) {
+        $("rvBossOverall").innerHTML = `<span class="callout-label">🗒️ ความเห็นรวมจากเจ้านาย</span>${esc(ans.o)}`;
+        $("rvBossOverall").classList.remove("hidden");
+      }
+    } else {
+      $("overall").value = ans.o || "";
     }
 
-    function render() {
+    function getCounts() {
+      const list = pkg.clips.map((_, i) => ans.s[i] || "");
+      const total = list.length;
+      const ok = list.filter((x) => x === "approved").length;
+      const tip = list.filter((x) => x === "suggest").length;
+      const no = list.filter((x) => x === "rejected").length;
+      const wait = list.filter((x) => !x).length;
+      const done = total - wait;
+      return { total, ok, tip, no, wait, done };
+    }
+
+    function findMissingCommentIndex() {
+      return pkg.clips.findIndex((_, i) => (ans.s[i] === "rejected" || ans.s[i] === "suggest") && !(ans.c[i] || "").trim());
+    }
+
+    function updateProgressUI() {
+      const { total, ok, tip, no, wait, done } = getCounts();
+      if (readOnly) {
+        $("sTotal").textContent = total;
+        $("sOk").textContent = ok;
+        $("sTip").textContent = tip;
+        $("sNo").textContent = no;
+        return;
+      }
+
+      $("progressText").textContent = `ตรวจแล้ว ${done} / ${total} คลิป`;
+      $("pOk").textContent = ok;
+      $("pTip").textContent = tip;
+      $("pNo").textContent = no;
+      $("pWait").textContent = wait;
+      $("progressFill").style.width = total ? `${Math.round((done / total) * 100)}%` : "0%";
+
+      const jumpBtn = $("jumpToSend");
+      if (wait === 0 && findMissingCommentIndex() === -1) {
+        jumpBtn.className = "btn-line btn-sm";
+        jumpBtn.textContent = "ครบแล้ว · ส่งผลกลับ ↓";
+      } else {
+        jumpBtn.className = "btn-ghost btn-sm";
+        jumpBtn.textContent = "ไปส่งผลกลับ ↓";
+      }
+
+      // Jump pills
+      $("jumpStrip").innerHTML = pkg.clips.map((c, i) => {
+        const st = ans.s[i] || "";
+        const shortName = c.t ? (c.t.length > 16 ? c.t.slice(0, 16) + "…" : c.t) : `คลิป ${i + 1}`;
+        return `<a class="jump-pill ${st}" href="#clip-${i}">${STATUS[st].icon} ${i + 1}. ${esc(shortName)}</a>`;
+      }).join("");
+
+      // Send-back checklist
+      $("sendChecklist").innerHTML = pkg.clips.map((c, i) => {
+        const st = ans.s[i] || "";
+        const comment = (ans.c[i] || "").trim();
+        const needsComment = (st === "rejected" || st === "suggest") && !comment;
+        return `
+          <div class="checklist-item">
+            <div>
+              <div class="checklist-title">${i + 1}. ${esc(c.t || "(ไม่มีชื่อคลิป)")}</div>
+              ${comment ? `<div class="checklist-comment">“${esc(comment)}”</div>` : ""}
+              ${needsComment ? `<div class="checklist-warn">⚠ กรุณาใส่ความเห็นก่อนส่งกลับ</div>` : ""}
+            </div>
+            <span class="status-badge ${st}" style="font-size:.78rem;padding:3px 9px;white-space:nowrap">${STATUS[st].icon} ${STATUS[st].label}</span>
+          </div>`;
+      }).join("");
+
+      const banner = $("sendStatusBanner");
+      const missingIdx = findMissingCommentIndex();
+      if (missingIdx >= 0) {
+        banner.className = "status-banner err";
+        banner.innerHTML = `<span>⚠ คลิปที่ ${missingIdx + 1} ยังไม่ได้พิมพ์ข้อแนะนำ/สิ่งที่ต้องแก้</span><button type="button" class="btn-outline btn-sm" data-focus-clip="${missingIdx}">ไปพิมพ์ความเห็น</button>`;
+      } else if (wait > 0) {
+        const firstWait = pkg.clips.findIndex((_, i) => !ans.s[i]);
+        banner.className = "status-banner warn";
+        banner.innerHTML = `<span>⏳ ยังไม่ได้ตรวจอีก ${wait} คลิป (ตรวจให้ครบก่อน หรือส่งเฉพาะที่ตรวจแล้วก็ได้)</span><button type="button" class="btn-outline btn-sm" data-jump-clip="${firstWait}">ไปคลิปที่ ${firstWait + 1}</button>`;
+      } else {
+        banner.className = "status-banner ok";
+        banner.innerHTML = `<span>✅ ตรวจครบทั้ง ${total} คลิปแล้ว พร้อมส่งผลกลับให้ทีมได้เลย!</span>`;
+      }
+    }
+
+    function commentLabelText(st) {
+      if (st === "rejected") return "สิ่งที่ต้องแก้ไข (จำเป็นต้องระบุ)";
+      if (st === "suggest") return "ข้อแนะนำเพิ่มเติม (จำเป็นต้องระบุ)";
+      return "ความเห็นเพิ่มเติม (ไม่บังคับ)";
+    }
+
+    function renderClips() {
+      const total = pkg.clips.length;
       $("rvList").innerHTML = pkg.clips.map((c, i) => {
         const st = ans.s[i] || "";
         const url = safeUrl(c.u);
+        const comment = ans.c[i] || "";
+
+        if (readOnly) {
+          const mediaInfo = parseMedia(url);
+          const hasEmbed = mediaInfo.type === "video" || mediaInfo.type === "folder";
+          return `
+            <article class="clip-card ${st}" id="clip-${i}" data-clip-status="${st}">
+              <div class="clip-top-row">
+                <span class="clip-index-tag">คลิปที่ ${i + 1} / ${total}</span>
+                <span class="status-badge ${st}">${STATUS[st].icon} ${STATUS[st].label}</span>
+              </div>
+              <h3 class="clip-title">${esc(c.t || "(ไม่มีชื่อคลิป)")}</h3>
+              ${c.d ? `<div class="clip-desc-box"><strong>รายละเอียดจากทีม</strong>${esc(c.d)}</div>` : ""}
+              ${comment
+                ? `<div class="boss-comment-box"><strong>💬 ความเห็นจากเจ้านาย</strong>${esc(comment)}</div>`
+                : `<p class="hint">ไม่มีความเห็นเพิ่มเติม</p>`}
+              <div class="actions" style="margin-top:12px">
+                ${hasEmbed ? `<button type="button" class="btn-ghost btn-sm" data-ro-preview="${i}">▶ ดูคลิปแนวตั้ง</button>` : ""}
+                ${url ? `<a class="open-ext" href="${esc(url)}" target="_blank" rel="noopener">เปิดคลิปในแท็บใหม่ ↗</a>` : ""}
+              </div>
+              <div class="hidden" style="margin-top:14px" data-ro-media="${i}"></div>
+            </article>`;
+        }
+
+        const media = buildMediaColumn(url, i, "vertical");
+        const needsReq = st === "rejected" || st === "suggest";
+        const labelCls = st === "rejected" ? "req-no" : (st === "suggest" ? "req-tip" : "");
+        const taCls = st === "rejected" && !comment.trim()
+          ? "needs-input-no"
+          : (st === "suggest" && !comment.trim() ? "needs-input" : "");
+
         return `
-        <div class="clip ${st}">
-          <div class="clip-head">
-            <div><div class="clip-title">${i + 1}. ${esc(c.t || "(ไม่มีชื่อ)")}</div>
-              ${c.d ? `<div class="clip-meta" style="white-space:pre-wrap">${esc(c.d)}</div>` : ""}</div>
-            <span class="badge ${st}">${STATUS[st].icon} ${STATUS[st].label}</span>
-          </div>
-          ${readOnly ? "" : embedFor(url)}
-          ${url ? `<a class="open-link" href="${esc(url)}" target="_blank" rel="noopener">▶ เปิดคลิปในแท็บใหม่</a>` : ""}
-          ${readOnly ? (ans.c[i] ? `<p style="white-space:pre-wrap;margin:6px 0 0"><b>ความเห็น:</b> ${esc(ans.c[i])}</p>` : "") : `
-          <div class="decide">
-            <button class="ok ${st === "approved" ? "active" : ""}" data-set="approved" data-i="${i}">✅ อนุมัติ</button>
-            <button class="no ${st === "rejected" ? "active" : ""}" data-set="rejected" data-i="${i}">❌ ไม่ผ่าน</button>
-            <button class="tip ${st === "suggest" ? "active" : ""}" data-set="suggest" data-i="${i}">💡 มีข้อแนะนำ</button>
-          </div>
-          <textarea data-c="${i}" placeholder="ความเห็น / สิ่งที่ต้องแก้ (จำเป็นถ้ากดไม่ผ่านหรือมีข้อแนะนำ)">${esc(ans.c[i] || "")}</textarea>`}
-        </div>`;
+          <article class="clip-card ${st}" id="clip-${i}">
+            <div class="review-grid ${media.gridClass}" data-grid="${i}">
+              ${media.html}
+              <div class="ctrl-col">
+                <div class="clip-top-row">
+                  <span class="clip-index-tag">คลิปที่ ${i + 1} จาก ${total}</span>
+                  <span class="status-badge ${st}" data-badge="${i}">${STATUS[st].icon} ${STATUS[st].label}</span>
+                </div>
+
+                <h3 class="clip-title">${esc(c.t || "(ไม่มีชื่อคลิป)")}</h3>
+                ${c.d ? `<div class="clip-desc-box"><strong>รายละเอียดจากทีม</strong>${esc(c.d)}</div>` : ""}
+
+                <div class="decide-heading">เลือกผลการตรวจคลิปนี้</div>
+                <div class="decide-grid">
+                  <button type="button" class="decide-btn ok ${st === "approved" ? "active" : ""}" data-set="approved" data-i="${i}">
+                    <span class="d-main">✅ อนุมัติ</span>
+                    <span class="d-sub">ผ่าน พร้อมลง</span>
+                  </button>
+                  <button type="button" class="decide-btn tip ${st === "suggest" ? "active" : ""}" data-set="suggest" data-i="${i}">
+                    <span class="d-main">💡 มีข้อแนะนำ</span>
+                    <span class="d-sub">เสนอปรับเพิ่ม</span>
+                  </button>
+                  <button type="button" class="decide-btn no ${st === "rejected" ? "active" : ""}" data-set="rejected" data-i="${i}">
+                    <span class="d-main">❌ ไม่ผ่าน</span>
+                    <span class="d-sub">แก้แล้วส่งใหม่</span>
+                  </button>
+                </div>
+
+                <div class="comment-wrap">
+                  <div class="comment-label ${labelCls}" data-clabel="${i}">${commentLabelText(st)}</div>
+                  <div class="quick-chips">
+                    ${QUICK_CHIPS.map((ch) => `<button type="button" class="chip-btn" data-chip="${esc(ch)}" data-ci="${i}">+ ${esc(ch)}</button>`).join("")}
+                  </div>
+                  <textarea class="comment-ta ${taCls}" data-c="${i}" placeholder="${needsReq ? "พิมพ์สิ่งที่อยากให้ปรับแก้ตรงนี้..." : "พิมพ์ความเห็นเพิ่มเติม (ถ้ามี)"}">${esc(comment)}</textarea>
+                </div>
+              </div>
+            </div>
+          </article>`;
       }).join("");
-      updateSummary();
+
+      updateProgressUI();
+    }
+
+    function updateSingleCardUI(idx) {
+      const st = ans.s[idx] || "";
+      const comment = (ans.c[idx] || "").trim();
+      const card = $(`clip-${idx}`);
+      if (!card) return;
+      card.className = `clip-card ${st}`;
+
+      const badge = card.querySelector(`[data-badge="${idx}"]`);
+      if (badge) {
+        badge.className = `status-badge ${st}`;
+        badge.textContent = `${STATUS[st].icon} ${STATUS[st].label}`;
+      }
+
+      card.querySelectorAll("[data-set]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.set === st);
+      });
+
+      const clabel = card.querySelector(`[data-clabel="${idx}"]`);
+      if (clabel) {
+        clabel.textContent = commentLabelText(st);
+        clabel.className = "comment-label " + (st === "rejected" ? "req-no" : (st === "suggest" ? "req-tip" : ""));
+      }
+
+      const ta = card.querySelector(`[data-c="${idx}"]`);
+      if (ta) {
+        ta.classList.toggle("needs-input", st === "suggest" && !comment);
+        ta.classList.toggle("needs-input-no", st === "rejected" && !comment);
+        ta.placeholder = (st === "rejected" || st === "suggest")
+          ? "พิมพ์สิ่งที่อยากให้ปรับแก้ตรงนี้..."
+          : "พิมพ์ความเห็นเพิ่มเติม (ถ้ามี)";
+      }
+
+      updateProgressUI();
     }
 
     $("rvList").addEventListener("click", (e) => {
-      const { set, i } = e.target.dataset; if (!set) return;
-      ans.s[+i] = ans.s[+i] === set ? "" : set; saveAns();
-      const st = ans.s[+i] || "";
-      const box = e.target.closest(".clip");
-      box.className = "clip " + st;
-      const badge = box.querySelector(".badge");
-      badge.className = "badge " + st; badge.textContent = `${STATUS[st].icon} ${STATUS[st].label}`;
-      box.querySelectorAll("[data-set]").forEach((b) => b.classList.toggle("active", b.dataset.set === st));
-      updateSummary();
-      if (set !== "approved" && st) { const ta = box.querySelector("textarea"); ta && ta.focus(); }
-    });
-    $("rvList").addEventListener("input", (e) => {
-      const i = e.target.dataset.c; if (i === undefined) return;
-      ans.c[+i] = e.target.value; saveAns();
-    });
-    $("overall").addEventListener("input", (e) => { ans.o = e.target.value; saveAns(); });
+      // เปลี่ยนสัดส่วน แนวตั้ง 9:16 / แนวนอน 16:9 โดยไม่โหลด iframe ใหม่
+      const ratioBtn = e.target.closest("[data-ratio]");
+      if (ratioBtn) {
+        const ratio = ratioBtn.dataset.ratio;
+        const ri = ratioBtn.dataset.ri;
+        const card = ratioBtn.closest(".clip-card");
+        const grid = card.querySelector(`[data-grid="${ri}"]`);
+        const frame = card.querySelector(`[data-frame="${ri}"]`);
+        const isLand = ratio === "landscape";
+        if (grid) grid.classList.toggle("is-landscape", isLand);
+        if (frame) frame.classList.toggle("landscape", isLand);
+        card.querySelectorAll("[data-ratio]").forEach((b) => b.classList.toggle("active", b.dataset.ratio === ratio));
+        return;
+      }
 
-    function check() {
-      const missing = pkg.clips.findIndex((_, i) => (ans.s[i] === "rejected" || ans.s[i] === "suggest") && !(ans.c[i] || "").trim());
-      if (missing >= 0) { toast(`คลิปที่ ${missing + 1}: กรุณาใส่ความเห็น`); document.querySelector(`[data-c="${missing}"]`)?.focus(); return false; }
+      // ปุ่มดูคลิปในโหมดดูผล
+      const roBtn = e.target.closest("[data-ro-preview]");
+      if (roBtn) {
+        const idx = +roBtn.dataset.roPreview;
+        const box = $("rvList").querySelector(`[data-ro-media="${idx}"]`);
+        if (box) {
+          const willShow = box.classList.contains("hidden");
+          if (willShow && !box.innerHTML) {
+            box.innerHTML = buildMediaColumn(pkg.clips[idx].u, idx, "vertical").html;
+          }
+          box.classList.toggle("hidden", !willShow);
+          roBtn.textContent = willShow ? "ซ่อนคลิป" : "▶ ดูคลิปแนวตั้ง";
+        }
+        return;
+      }
+
+      // กดเลือกผลตรวจ
+      const setBtn = e.target.closest("[data-set]");
+      if (setBtn) {
+        const { set, i } = setBtn.dataset;
+        const idx = +i;
+        ans.s[idx] = ans.s[idx] === set ? "" : set;
+        saveAns();
+        updateSingleCardUI(idx);
+        if ((ans.s[idx] === "rejected" || ans.s[idx] === "suggest") && !(ans.c[idx] || "").trim()) {
+          const ta = $("rvList").querySelector(`[data-c="${idx}"]`);
+          ta && ta.focus();
+        }
+        return;
+      }
+
+      // กดปุ่มคำแนะนำด่วน
+      const chipBtn = e.target.closest("[data-chip]");
+      if (chipBtn) {
+        const idx = +chipBtn.dataset.ci;
+        const text = chipBtn.dataset.chip;
+        const ta = $("rvList").querySelector(`[data-c="${idx}"]`);
+        if (!ta) return;
+        const cur = ta.value.trim();
+        ta.value = cur ? `${cur}, ${text}` : text;
+        ans.c[idx] = ta.value;
+        saveAns();
+        updateSingleCardUI(idx);
+        ta.focus();
+      }
+    });
+
+    $("rvList").addEventListener("input", (e) => {
+      const i = e.target.dataset.c;
+      if (i === undefined) return;
+      const idx = +i;
+      ans.c[idx] = e.target.value;
+      saveAns();
+      updateSingleCardUI(idx);
+    });
+
+    if (!readOnly) {
+      $("overall").addEventListener("input", (e) => {
+        ans.o = e.target.value;
+        saveAns();
+      });
+      $("jumpToSend").onclick = () => $("sendBack").scrollIntoView({ behavior: "smooth" });
+      $("sendStatusBanner").addEventListener("click", (e) => {
+        const focusBtn = e.target.closest("[data-focus-clip]");
+        if (focusBtn) {
+          const idx = +focusBtn.dataset.focusClip;
+          $(`clip-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => document.querySelector(`[data-c="${idx}"]`)?.focus(), 350);
+          return;
+        }
+        const jumpBtn = e.target.closest("[data-jump-clip]");
+        if (jumpBtn) {
+          const idx = +jumpBtn.dataset.jumpClip;
+          $(`clip-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    }
+
+    // ตัวกรองในโหมดดูผล
+    if (readOnly) {
+      $("filterBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        const f = btn.dataset.filter;
+        $("filterBar").querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+        $("rvList").querySelectorAll(".clip-card").forEach((card) => {
+          const show = f === "all" || card.dataset.clipStatus === f;
+          card.classList.toggle("hidden", !show);
+        });
+      });
+    }
+
+    function checkBeforeSend() {
+      const missing = findMissingCommentIndex();
+      if (missing >= 0) {
+        toast(`คลิปที่ ${missing + 1}: กรุณาพิมพ์ข้อแนะนำหรือสิ่งที่ต้องแก้ก่อน`);
+        $(`clip-${missing}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => document.querySelector(`[data-c="${missing}"]`)?.focus(), 350);
+        return false;
+      }
       return true;
     }
-    function resultText() {
-      const link = baseUrl() + "#review=" + location.hash.match(/review=([^&]+)/)[1] + "&result=" + enc({ s: pkg.clips.map((_, i) => ans.s[i] || ""), c: pkg.clips.map((_, i) => ans.c[i] || ""), o: ans.o || "" });
+
+    function buildResultText() {
+      const { ok, tip, no } = getCounts();
+      const reviewHash = location.hash.match(/review=([^&]+)/)[1];
+      const resultPayload = enc({
+        s: pkg.clips.map((_, i) => ans.s[i] || ""),
+        c: pkg.clips.map((_, i) => (ans.c[i] || "").trim()),
+        o: (ans.o || "").trim()
+      });
+      const link = baseUrl() + "#review=" + reviewHash + "&result=" + resultPayload;
       const lines = pkg.clips.map((c, i) => {
         const st = STATUS[ans.s[i] || ""];
-        return `${i + 1}. ${c.t || "(ไม่มีชื่อ)"} — ${st.icon} ${st.label}${ans.c[i] ? "\n   ↳ " + ans.c[i].replace(/\n/g, "\n     ") : ""}`;
+        const cm = (ans.c[i] || "").trim();
+        return `${i + 1}. ${c.t || "(ไม่มีชื่อ)"} — ${st.icon} ${st.label}${cm ? "\n   ↳ " + cm.replace(/\n/g, "\n     ") : ""}`;
       });
       return `📋 ผลตรวจคลิป${pkg.project ? " " + pkg.project : ""} สัปดาห์ ${pkg.week || "-"}\n` +
-        `อนุมัติ ${$("sOk").textContent} · ไม่ผ่าน ${$("sNo").textContent} · มีข้อแนะนำ ${$("sTip").textContent}\n\n` +
-        lines.join("\n") + (ans.o ? `\n\n🗒️ ความเห็นรวม: ${ans.o}` : "") + `\n\nดูผลแบบละเอียด:\n${link}`;
+        `✅ อนุมัติ ${ok} · 💡 มีข้อแนะนำ ${tip} · ❌ ไม่ผ่าน ${no}\n\n` +
+        lines.join("\n") +
+        ((ans.o || "").trim() ? `\n\n🗒️ ความเห็นรวม: ${ans.o.trim()}` : "") +
+        `\n\nเปิดดูผลแบบละเอียด:\n${link}`;
     }
-    $("copyResult").onclick = () => check() && copy(resultText());
-    $("lineResult").onclick = () => check() && openLine(resultText());
-    $("mailResult").onclick = () => check() && openMail(`ผลตรวจคลิปสัปดาห์ ${pkg.week || ""}`, resultText());
+
+    $("copyResult").onclick = () => checkBeforeSend() && copy(buildResultText());
+    $("lineResult").onclick = () => checkBeforeSend() && openLine(buildResultText());
+    $("mailResult").onclick = () => checkBeforeSend() && openMail(`ผลตรวจคลิปสัปดาห์ ${pkg.week || ""}`, buildResultText());
     $("backToEditor").onclick = () => { location.href = baseUrl(); };
 
-    render();
+    renderClips();
   }
 
-  // ---------- เริ่มต้น ----------
+  // ==================== เริ่มต้นทำงาน ====================
   const h = location.hash;
   const rv = h.match(/review=([^&]+)/);
   if (rv) {
@@ -379,8 +1883,9 @@
       const pkg = dec(rv[1]);
       const rs = h.match(/result=([^&]+)/);
       startReview(pkg, rs ? dec(rs[1]) : null);
-    } catch (err) {
-      renderEditor(); toast("ลิงก์ไม่ถูกต้องหรือไม่ครบ");
+    } catch {
+      renderEditor();
+      toast("ลิงก์ไม่ถูกต้องหรือไม่ครบ");
     }
   } else {
     renderEditor();
