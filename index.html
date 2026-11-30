@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ส่งงานคลิปประจำสัปดาห์</title>
+<style>
+  :root {
+    --bg: #f5f6fa; --card: #fff; --text: #1f2430; --muted: #6b7280; --line: #e5e7eb;
+    --brand: #4f46e5; --ok: #16a34a; --ok-bg: #dcfce7; --no: #dc2626; --no-bg: #fee2e2;
+    --tip: #d97706; --tip-bg: #fef3c7; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Sarabun", "Noto Sans Thai", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; padding: 28px 20px 60px; }
+  header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+  header p { margin: 0; opacity: .9; }
+  main { max-width: 860px; margin: -40px auto 40px; padding: 0 16px; }
+  .card { background: var(--card); border-radius: var(--radius); box-shadow: 0 2px 10px rgba(0,0,0,.06); padding: 20px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 1.15rem; }
+  label { display: block; font-size: .9rem; color: var(--muted); margin: 10px 0 4px; }
+  input, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fff; }
+  textarea { min-height: 70px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--brand); border-color: transparent; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+  button { font: inherit; border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; }
+  .btn { background: var(--brand); color: #fff; font-weight: 600; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn-ghost { background: #eef2ff; color: var(--brand); }
+  .btn-danger-ghost { background: transparent; color: var(--no); padding: 6px 10px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .clip-edit { border: 1px dashed var(--line); border-radius: 12px; padding: 12px; margin-bottom: 12px; position: relative; }
+  .clip-edit .num { font-weight: 700; color: var(--brand); }
+  .clip-edit .del { position: absolute; top: 8px; right: 8px; }
+  .clip { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 14px; transition: border-color .2s, background .2s; }
+  .clip.approved { border-color: var(--ok); background: #f6fef9; }
+  .clip.rejected { border-color: var(--no); background: #fff8f8; }
+  .clip.suggest  { border-color: var(--tip); background: #fffcf3; }
+  .clip-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .clip-title { font-weight: 700; font-size: 1.05rem; }
+  .clip-meta { color: var(--muted); font-size: .9rem; }
+  .badge { font-size: .8rem; padding: 3px 10px; border-radius: 999px; white-space: nowrap; background: #f3f4f6; color: var(--muted); }
+  .badge.approved { background: var(--ok-bg); color: var(--ok); }
+  .badge.rejected { background: var(--no-bg); color: var(--no); }
+  .badge.suggest  { background: var(--tip-bg); color: var(--tip); }
+  .embed { position: relative; width: 100%; aspect-ratio: 16/9; margin: 12px 0; border-radius: 10px; overflow: hidden; background: #000; }
+  .embed.vertical { aspect-ratio: 9/16; max-width: 340px; }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .open-link { display: inline-block; margin: 10px 0; color: var(--brand); font-weight: 600; text-decoration: none; }
+  .decide { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .decide button { border: 2px solid var(--line); background: #fff; font-weight: 600; }
+  .decide .ok.active, .decide .ok:hover { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+  .decide .no.active, .decide .no:hover { border-color: var(--no); background: var(--no-bg); color: var(--no); }
+  .decide .tip.active, .decide .tip:hover { border-color: var(--tip); background: var(--tip-bg); color: var(--tip); }
+  .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+  .summary div { background: #f9fafb; border-radius: 10px; padding: 10px 4px; }
+  .summary b { display: block; font-size: 1.4rem; }
+  .hint { color: var(--muted); font-size: .88rem; }
+  .linkbox { word-break: break-all; background: #f9fafb; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: .85rem; margin-top: 10px; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 10px 18px; border-radius: 999px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="pageTitle">ส่งงานคลิปประจำสัปดาห์</h1>
+  <p id="pageSub">กรอกรายการคลิป แล้วสร้างลิงก์ส่งให้เจ้านายตรวจ</p>
+</header>
+
+<main>
+  <!-- ===== โหมดผู้ส่ง ===== -->
+  <section id="editor">
+    <div class="card">
+      <h2>ข้อมูลการส่งงาน</h2>
+      <div class="row">
+        <div><label for="week">สัปดาห์</label><input id="week" placeholder="เช่น 1–7 ธ.ค. 2026"></div>
+        <div><label for="sender">ชื่อผู้ส่ง</label><input id="sender" placeholder="ชื่อของคุณ"></div>
+      </div>
+      <label for="project">ชื่อโปรเจกต์ / ช่อง</label>
+      <input id="project" placeholder="เช่น Hillsborough">
+      <label for="note">ข้อความถึงเจ้านาย (ไม่บังคับ)</label>
+      <textarea id="note" placeholder="เช่น สัปดาห์นี้มี 5 คลิป รบกวนตรวจภายในวันศุกร์ครับ"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>รายการคลิป</h2>
+      <p class="hint">📁 Google Drive: คลิกขวาที่ไฟล์ → แชร์ → ตั้ง "ทุกคนที่มีลิงก์" เป็น "ผู้มีสิทธิ์อ่าน" → คัดลอกลิงก์ มาวาง ไม่อย่างนั้นเจ้านายจะเปิดคลิปไม่ได้ (วางลิงก์โฟลเดอร์ก็ได้ ถ้าส่งทั้งโฟลเดอร์)</p>
+      <div id="clipList"></div>
+      <div class="actions">
+        <button class="btn-ghost" id="addClip">+ เพิ่มคลิป</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>ส่งให้เจ้านาย</h2>
+      <p class="hint">กดสร้างลิงก์ แล้วส่งลิงก์นี้ให้เจ้านายทาง LINE หรืออีเมล ข้อมูลคลิปอยู่ในลิงก์เอง ไม่ได้เก็บบนเซิร์ฟเวอร์</p>
+      <div class="actions">
+        <button class="btn" id="makeLink">สร้างลิงก์ให้เจ้านาย</button>
+        <button class="btn-ghost" id="clearAll">ล้างข้อมูลทั้งหมด</button>
+      </div>
+      <div id="shareOut" class="hidden">
+        <div class="linkbox" id="shareLink"></div>
+        <div class="actions">
+          <button class="btn" id="copyShare">คัดลอกลิงก์</button>
+          <button class="btn-ghost" id="lineShare">ส่งทาง LINE</button>
+          <button class="btn-ghost" id="mailShare">ส่งทางอีเมล</button>
+          <button class="btn-ghost" id="previewShare">ดูตัวอย่างหน้าเจ้านาย</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== โหมดเจ้านายตรวจ / ดูผล ===== -->
+  <section id="reviewer" class="hidden">
+    <div class="card">
+      <h2 id="rvInfo"></h2>
+      <div class="clip-meta" id="rvMeta"></div>
+      <p id="rvNote" class="hidden" style="white-space:pre-wrap;margin:10px 0 0"></p>
+    </div>
+
+    <div class="card">
+      <div class="summary">
+        <div><b id="sTotal">0</b>ทั้งหมด</div>
+        <div style="color:var(--ok)"><b id="sOk">0</b>อนุมัติ</div>
+        <div style="color:var(--no)"><b id="sNo">0</b>ไม่ผ่าน</div>
+        <div style="color:var(--tip)"><b id="sTip">0</b>มีข้อแนะนำ</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="rvListTitle">คลิปที่ต้องตรวจ</h2>
+      <div id="rvList"></div>
+    </div>
+
+    <div class="card" id="sendBack">
+      <h2>ส่งผลตรวจกลับ</h2>
+      <label for="overall">ความเห็นรวม (ไม่บังคับ)</label>
+      <textarea id="overall" placeholder="เช่น ภาพรวมดีมาก สัปดาห์หน้าเพิ่มซับไตเติลด้วย"></textarea>
+      <p class="hint" id="pendingHint"></p>
+      <div class="actions">
+        <button class="btn" id="copyResult">คัดลอกผลตรวจ (ข้อความ + ลิงก์)</button>
+        <button class="btn-ghost" id="lineResult">ส่งผลทาง LINE</button>
+        <button class="btn-ghost" id="mailResult">ส่งผลทางอีเมล</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="resultFooter">
+      <div class="actions">
+        <button class="btn-ghost" id="backToEditor">กลับไปหน้าส่งงาน</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const STORE = "clipReview.draft.v1";
+  const STATUS = {
+    approved: { label: "อนุมัติ", icon: "✅" },
+    rejected: { label: "ไม่ผ่าน", icon: "❌" },
+    suggest:  { label: "มีข้อแนะนำ", icon: "💡" },
+    "":       { label: "รอตรวจ", icon: "⏳" }
+  };
+
+  // ---------- encoding (รองรับภาษาไทย) ----------
+  const enc = (obj) => {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = ""; bytes.forEach((b) => bin += String.fromCharCode(b));
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  };
+  const dec = (str) => {
+    const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+    const bin = atob(b64);
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  };
+  const baseUrl = () => location.href.split("#")[0];
+
+  const toast = (msg) => {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 1800);
+  };
+  const copy = async (text) => {
+    try { await navigator.clipboard.writeText(text); }
+    catch { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+    toast("คัดลอกแล้ว");
+  };
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const safeUrl = (u) => /^https?:\/\//i.test(u || "") ? u : "";
+  const openLine = (text) => window.open("https://line.me/R/share?text=" + encodeURIComponent(text), "_blank");
+  const openMail = (subject, body) => location.href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+  // ---------- ตัวแสดงคลิป ----------
+  function embedFor(url) {
+    url = safeUrl(url); if (!url) return "";
+    let m;
+    if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/))) {
+      const vertical = /shorts\//.test(url);
+      return `<div class="embed ${vertical ? "vertical" : ""}"><iframe src="https://www.youtube.com/embed/${m[1]}" allowfullscreen loading="lazy"></iframe></div>`;
+    }
+    if ((m = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/)) || (m = url.match(/drive\.google\.com\/open\?id=([\w-]+)/))) {
+      return `<div class="embed"><iframe src="https://drive.google.com/file/d/${m[1]}/preview" allow="autoplay" allowfullscreen loading="lazy"></iframe></div>`;
+    }
+    if ((m = url.match(/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/([\w-]+)/))) {
+      return `<div class="embed" style="background:#fff;border:1px solid var(--line)"><iframe src="https://drive.google.com/embeddedfolderview?id=${m[1]}#grid" loading="lazy"></iframe></div>`;
+    }
+    if ((m = url.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/))) {
+      return `<div class="embed vertical"><iframe src="https://www.tiktok.com/embed/v2/${m[1]}" allowfullscreen loading="lazy"></iframe></div>`;
+    }
+    return "";
+  }
+
+  // ================= โหมดผู้ส่ง =================
+  let draft = { week: "", sender: "", project: "", note: "", clips: [] };
+  try { const s = localStorage.getItem(STORE); if (s) draft = JSON.parse(s); } catch {}
+  if (!draft.clips.length) draft.clips.push({ title: "", url: "", desc: "" });
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify(draft)); } catch {} };
+
+  function renderEditor() {
+    ["week", "sender", "project", "note"].forEach((k) => $(k).value = draft[k] || "");
+    $("clipList").innerHTML = draft.clips.map((c, i) => `
+      <div class="clip-edit">
+        <span class="num">คลิปที่ ${i + 1}</span>
+        ${draft.clips.length > 1 ? `<button class="btn-danger-ghost del" data-del="${i}">ลบ</button>` : ""}
+        <label>ชื่อคลิป</label>
+        <input data-i="${i}" data-k="title" value="${esc(c.title)}" placeholder="เช่น EP.12 รีวิวร้านกาแฟ">
+        <label>ลิงก์คลิปจาก Google Drive (หรือ YouTube / TikTok)</label>
+        <input data-i="${i}" data-k="url" value="${esc(c.url)}" placeholder="https://drive.google.com/file/d/.../view">
+        <label>รายละเอียด / สิ่งที่อยากให้ดู (ไม่บังคับ)</label>
+        <textarea data-i="${i}" data-k="desc" placeholder="เช่น ลงวันพุธ 18:00 / ช่วงนาทีที่ 1:20 ใส่เพลงใหม่">${esc(c.desc)}</textarea>
+      </div>`).join("");
+  }
+
+  ["week", "sender", "project", "note"].forEach((k) => $(k).addEventListener("input", (e) => { draft[k] = e.target.value; save(); }));
+  $("clipList").addEventListener("input", (e) => {
+    const { i, k } = e.target.dataset; if (i === undefined) return;
+    draft.clips[+i][k] = e.target.value; save();
+  });
+  $("clipList").addEventListener("click", (e) => {
+    const d = e.target.dataset.del; if (d === undefined) return;
+    draft.clips.splice(+d, 1); save(); renderEditor();
+  });
+  $("addClip").onclick = () => { draft.clips.push({ title: "", url: "", desc: "" }); save(); renderEditor(); };
+  $("clearAll").onclick = () => {
+    if (!confirm("ล้างข้อมูลที่กรอกไว้ทั้งหมด?")) return;
+    draft = { week: "", sender: "", project: "", note: "", clips: [{ title: "", url: "", desc: "" }] };
+    save(); renderEditor(); $("shareOut").classList.add("hidden");
+  };
+
+  let shareUrl = "";
+  const shareText = () => `📹 ส่งงานคลิป${draft.project ? " " + draft.project : ""} สัปดาห์ ${draft.week || "-"}\nจาก: ${draft.sender || "-"}\nจำนวน ${draft.clips.length} คลิป\n\nกดเพื่อตรวจ อนุมัติ / ไม่ผ่าน / ให้ข้อแนะนำ:\n${shareUrl}`;
+
+  $("makeLink").onclick = () => {
+    const clips = draft.clips.filter((c) => c.title.trim() || c.url.trim());
+    if (!clips.length) return toast("กรอกคลิปอย่างน้อย 1 คลิปก่อน");
+    const bad = clips.find((c) => c.url.trim() && !safeUrl(c.url.trim()));
+    if (bad) return toast("ลิงก์ต้องขึ้นต้นด้วย http:// หรือ https://");
+    const pkg = { v: 1, id: Date.now().toString(36), week: draft.week, sender: draft.sender, project: draft.project, note: draft.note,
+      clips: clips.map((c) => ({ t: c.title.trim(), u: c.url.trim(), d: c.desc.trim() })) };
+    shareUrl = baseUrl() + "#review=" + enc(pkg);
+    $("shareLink").textContent = shareUrl;
+    $("shareOut").classList.remove("hidden");
+    if (shareUrl.length > 6000) toast("ลิงก์ยาวมาก แนะนำให้แบ่งส่งเป็น 2 ชุด");
+  };
+  $("copyShare").onclick = () => copy(shareText());
+  $("lineShare").onclick = () => openLine(shareText());
+  $("mailShare").onclick = () => openMail(`ส่งงานคลิปสัปดาห์ ${draft.week || ""}`, shareText());
+  $("previewShare").onclick = () => window.open(shareUrl, "_blank");
+
+  // ================= โหมดเจ้านาย =================
+  function startReview(pkg, result) {
+    const readOnly = !!result;
+    const key = "clipReview.answers." + pkg.id;
+    let ans = result || { s: [], c: [], o: "" };
+    if (!readOnly) { try { const s = localStorage.getItem(key); if (s) ans = JSON.parse(s); } catch {} }
+    const saveAns = () => { if (!readOnly) try { localStorage.setItem(key, JSON.stringify(ans)); } catch {} };
+
+    $("editor").classList.add("hidden");
+    $("reviewer").classList.remove("hidden");
+    $("pageTitle").textContent = readOnly ? "ผลตรวจคลิปจากเจ้านาย" : "ตรวจคลิปประจำสัปดาห์";
+    $("pageSub").textContent = readOnly ? "สรุปผลการตรวจแต่ละคลิป" : "ดูคลิป แล้วกดอนุมัติ ไม่ผ่าน หรือให้ข้อแนะนำ";
+    $("rvInfo").textContent = `${pkg.project ? pkg.project + " · " : ""}สัปดาห์ ${pkg.week || "-"}`;
+    $("rvMeta").textContent = `ส่งโดย ${pkg.sender || "-"} · ${pkg.clips.length} คลิป`;
+    if (pkg.note) { $("rvNote").textContent = "💬 " + pkg.note; $("rvNote").classList.remove("hidden"); }
+    $("rvListTitle").textContent = readOnly ? "ผลตรวจรายคลิป" : "คลิปที่ต้องตรวจ";
+    if (readOnly) {
+      $("sendBack").classList.add("hidden");
+      $("resultFooter").classList.remove("hidden");
+      if (ans.o) { $("rvNote").textContent = (pkg.note ? "💬 " + pkg.note + "\n\n" : "") + "🗒️ ความเห็นรวมจากเจ้านาย: " + ans.o; $("rvNote").classList.remove("hidden"); }
+    }
+    $("overall").value = ans.o || "";
+
+    function updateSummary() {
+      const s = pkg.clips.map((_, i) => ans.s[i] || "");
+      $("sTotal").textContent = s.length;
+      $("sOk").textContent = s.filter((x) => x === "approved").length;
+      $("sNo").textContent = s.filter((x) => x === "rejected").length;
+      $("sTip").textContent = s.filter((x) => x === "suggest").length;
+      const pending = s.filter((x) => !x).length;
+      $("pendingHint").textContent = pending ? `ยังไม่ได้ตรวจ ${pending} คลิป` : "ตรวจครบทุกคลิปแล้ว ✔";
+    }
+
+    function render() {
+      $("rvList").innerHTML = pkg.clips.map((c, i) => {
+        const st = ans.s[i] || "";
+        const url = safeUrl(c.u);
+        return `
+        <div class="clip ${st}">
+          <div class="clip-head">
+            <div><div class="clip-title">${i + 1}. ${esc(c.t || "(ไม่มีชื่อ)")}</div>
+              ${c.d ? `<div class="clip-meta" style="white-space:pre-wrap">${esc(c.d)}</div>` : ""}</div>
+            <span class="badge ${st}">${STATUS[st].icon} ${STATUS[st].label}</span>
+          </div>
+          ${readOnly ? "" : embedFor(url)}
+          ${url ? `<a class="open-link" href="${esc(url)}" target="_blank" rel="noopener">▶ เปิดคลิปในแท็บใหม่</a>` : ""}
+          ${readOnly ? (ans.c[i] ? `<p style="white-space:pre-wrap;margin:6px 0 0"><b>ความเห็น:</b> ${esc(ans.c[i])}</p>` : "") : `
+          <div class="decide">
+            <button class="ok ${st === "approved" ? "active" : ""}" data-set="approved" data-i="${i}">✅ อนุมัติ</button>
+            <button class="no ${st === "rejected" ? "active" : ""}" data-set="rejected" data-i="${i}">❌ ไม่ผ่าน</button>
+            <button class="tip ${st === "suggest" ? "active" : ""}" data-set="suggest" data-i="${i}">💡 มีข้อแนะนำ</button>
+          </div>
+          <textarea data-c="${i}" placeholder="ความเห็น / สิ่งที่ต้องแก้ (จำเป็นถ้ากดไม่ผ่านหรือมีข้อแนะนำ)">${esc(ans.c[i] || "")}</textarea>`}
+        </div>`;
+      }).join("");
+      updateSummary();
+    }
+
+    $("rvList").addEventListener("click", (e) => {
+      const { set, i } = e.target.dataset; if (!set) return;
+      ans.s[+i] = ans.s[+i] === set ? "" : set; saveAns();
+      const st = ans.s[+i] || "";
+      const box = e.target.closest(".clip");
+      box.className = "clip " + st;
+      const badge = box.querySelector(".badge");
+      badge.className = "badge " + st; badge.textContent = `${STATUS[st].icon} ${STATUS[st].label}`;
+      box.querySelectorAll("[data-set]").forEach((b) => b.classList.toggle("active", b.dataset.set === st));
+      updateSummary();
+      if (set !== "approved" && st) { const ta = box.querySelector("textarea"); ta && ta.focus(); }
+    });
+    $("rvList").addEventListener("input", (e) => {
+      const i = e.target.dataset.c; if (i === undefined) return;
+      ans.c[+i] = e.target.value; saveAns();
+    });
+    $("overall").addEventListener("input", (e) => { ans.o = e.target.value; saveAns(); });
+
+    function check() {
+      const missing = pkg.clips.findIndex((_, i) => (ans.s[i] === "rejected" || ans.s[i] === "suggest") && !(ans.c[i] || "").trim());
+      if (missing >= 0) { toast(`คลิปที่ ${missing + 1}: กรุณาใส่ความเห็น`); document.querySelector(`[data-c="${missing}"]`)?.focus(); return false; }
+      return true;
+    }
+    function resultText() {
+      const link = baseUrl() + "#review=" + location.hash.match(/review=([^&]+)/)[1] + "&result=" + enc({ s: pkg.clips.map((_, i) => ans.s[i] || ""), c: pkg.clips.map((_, i) => ans.c[i] || ""), o: ans.o || "" });
+      const lines = pkg.clips.map((c, i) => {
+        const st = STATUS[ans.s[i] || ""];
+        return `${i + 1}. ${c.t || "(ไม่มีชื่อ)"} — ${st.icon} ${st.label}${ans.c[i] ? "\n   ↳ " + ans.c[i].replace(/\n/g, "\n     ") : ""}`;
+      });
+      return `📋 ผลตรวจคลิป${pkg.project ? " " + pkg.project : ""} สัปดาห์ ${pkg.week || "-"}\n` +
+        `อนุมัติ ${$("sOk").textContent} · ไม่ผ่าน ${$("sNo").textContent} · มีข้อแนะนำ ${$("sTip").textContent}\n\n` +
+        lines.join("\n") + (ans.o ? `\n\n🗒️ ความเห็นรวม: ${ans.o}` : "") + `\n\nดูผลแบบละเอียด:\n${link}`;
+    }
+    $("copyResult").onclick = () => check() && copy(resultText());
+    $("lineResult").onclick = () => check() && openLine(resultText());
+    $("mailResult").onclick = () => check() && openMail(`ผลตรวจคลิปสัปดาห์ ${pkg.week || ""}`, resultText());
+    $("backToEditor").onclick = () => { location.href = baseUrl(); };
+
+    render();
+  }
+
+  // ---------- เริ่มต้น ----------
+  const h = location.hash;
+  const rv = h.match(/review=([^&]+)/);
+  if (rv) {
+    try {
+      const pkg = dec(rv[1]);
+      const rs = h.match(/result=([^&]+)/);
+      startReview(pkg, rs ? dec(rs[1]) : null);
+    } catch (err) {
+      renderEditor(); toast("ลิงก์ไม่ถูกต้องหรือไม่ครบ");
+    }
+  } else {
+    renderEditor();
+  }
+  window.addEventListener("hashchange", () => location.reload());
+})();
+</script>
+</body>
+</html>
